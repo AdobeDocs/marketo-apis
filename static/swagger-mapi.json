@@ -7767,8 +7767,58 @@
           "type": "array",
           "description": "List of custom activities to insert",
           "items": {
-            "$ref": "#/definitions/CustomActivity"
+            "$ref": "#/definitions/CustomActivityInput"
           }
+        }
+      }
+    },
+    "CustomActivityInput": {
+      "type": "object",
+      "required": [
+        "activityDate",
+        "activityTypeId",
+        "attributes",
+        "leadId",
+        "primaryAttributeValue"
+      ],
+      "properties": {
+        "activityDate": {
+          "type": "string",
+          "description": "Datetime of the activity"
+        },
+        "activityTypeId": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Id of the activity type"
+        },
+        "attributes": {
+          "type": "array",
+          "description": "List of secondary attributes, identified by API name",
+          "items": {
+            "type": "object",
+            "required": [
+              "apiName",
+              "value"
+            ],
+            "properties": {
+              "apiName": {
+                "type": "string",
+                "description": "API name of the secondary attribute, not its display name"
+              },
+              "value": {
+                "description": "Value of the attribute, using the data type defined for the custom activity type"
+              }
+            }
+          }
+        },
+        "leadId": {
+          "type": "integer",
+          "format": "int64",
+          "description": "Id of the lead associated to the activity"
+        },
+        "primaryAttributeValue": {
+          "type": "string",
+          "description": "Value of the primary attribute"
         }
       }
     },
