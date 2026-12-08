@@ -13494,9 +13494,41 @@
           "type": "string",
           "description": "Description of the smart campaign"
         },
+        "folder": {
+          "description": "New parent folder, with members 'id' and 'type', where 'type' is 'Folder' or 'Program'",
+          "$ref": "#/definitions/Folder"
+        },
+        "maxMembers": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Smart campaign membership limit. Nonnegative values update the limit; negative values leave the existing value unchanged"
+        },
         "name": {
           "type": "string",
           "description": "Name of the smart campaign"
+        },
+        "qualificationRuleInterval": {
+          "type": "string",
+          "description": "Number of qualificationRuleUnit units before a person can run through the campaign again. Supply a numeric string, for example '1'. Used when qualificationRuleType is 'interval'"
+        },
+        "qualificationRuleType": {
+          "type": "string",
+          "description": "How often a person can run through the campaign: once ('once'), every time ('any'), or after a specified interval ('interval'). For 'interval', qualificationRuleInterval and qualificationRuleUnit must be supplied or already configured",
+          "enum": [
+            "once",
+            "any",
+            "interval"
+          ]
+        },
+        "qualificationRuleUnit": {
+          "type": "string",
+          "description": "Unit of the qualification interval. Used when qualificationRuleType is 'interval'",
+          "enum": [
+            "hour",
+            "day",
+            "week",
+            "month"
+          ]
         }
       }
     },
